@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Earn & Play — Skill Games</title>
+<style>
+:root{--bg:#f4f7fb;--card:#fff;--ink:#172033;--muted:#687386;--primary:#4f46e5;--soft:#eef2ff;--green:#0f9d75;--line:#e5e9f2}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:linear-gradient(120deg,#4338ca,#6366f1);color:#fff;padding:20px max(16px,calc((100% - 1000px)/2))}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-size:25px;font-weight:850}.tag{font-size:13px;opacity:.9}
+button,input{font:inherit}button{border:0;border-radius:12px;padding:11px 15px;font-weight:700;cursor:pointer}.lang{background:#fff;color:#4338ca}
+main{max-width:1000px;margin:22px auto;padding:0 16px 40px}.intro{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+h1{margin:0 0 5px;font-size:25px}.muted{color:var(--muted);margin:0}.wallet,.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:17px;box-shadow:0 5px 18px #26345a09}
+.wallet{min-width:170px}.wallet small{color:var(--muted)}.points{font-size:28px;font-weight:850;color:var(--primary)}
+h2{font-size:19px;margin:23px 0 12px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.game{min-height:160px;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.icon{width:46px;height:46px;border-radius:14px;background:var(--soft);display:grid;place-items:center;font-size:25px}.game h3{margin:0}.game p{font-size:13px;color:var(--muted);margin:0;flex:1}
+.primary{background:var(--primary);color:white}.secondary{background:var(--soft);color:var(--primary)}
+#play{display:none;margin-top:16px}.choices{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:12px}.choices button{background:var(--soft);color:var(--primary)}
+#feedback{min-height:25px;margin-top:12px;color:var(--green);font-weight:700}.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+input{width:100%;padding:12px;border:1px solid var(--line);border-radius:11px;margin:6px 0 12px}
+label{font-size:13px;font-weight:700}.small{font-size:12px;color:var(--muted);line-height:1.6}.lower{display:grid;grid-template-columns:1fr 1fr;gap:13px}.pill{display:inline-block;background:#ecfdf5;color:#087653;border-radius:20px;padding:5px 10px;font-size:12px;font-weight:700}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}.lower{grid-template-columns:1fr}}
+@media(max-width:400px){.grid{gap:8px}.card{padding:13px}}
+</style></head>
+<body>
+<header><div class="top"><div><div class="brand">🎮 Earn &amp; Play</div><div class="tag" data-ur="مہارت پر مبنی کھیل • پوائنٹس • تفریح" data-en="Skill games • Points • Fun">مہارت پر مبنی کھیل • پوائنٹس • تفریح</div></div><button class="lang" id="langBtn">English</button></div></header>
+<main>
+<div class="intro"><div><h1 data-ur="خوش آمدید!" data-en="Welcome!">خوش آمدید!</h1><p class="muted" data-ur="مفت کھیلیں، اپنی مہارت بہتر کریں اور اسکور بنائیں۔" data-en="Play for free, build your skills and improve your score.">مفت کھیلیں، اپنی مہارت بہتر کریں اور اسکور بنائیں۔</p></div><div class="wallet"><small data-ur="آپ کا اسکور" data-en="Your score">آپ کا اسکور</small><div class="points" id="score">0</div><span class="pill" data-ur="صرف تفریحی پوائنٹس" data-en="Fun points only">صرف تفریحی پوائنٹس</span></div></div>
+<h2 data-ur="کھیل منتخب کریں" data-en="Choose a game">کھیل منتخب کریں</h2>
+<div class="grid">
+<div class="card game"><div class="icon">🧠</div><h3 data-ur="سوال جواب" data-en="Quiz">سوال جواب</h3><p data-ur="علمی سوالات حل کریں۔" data-en="Answer knowledge questions.">علمی سوالات حل کریں۔</p><button class="primary" onclick="start('quiz')" data-ur="کھیلیں" data-en="Play">کھیلیں</button></div>
+<div class="card game"><div class="icon">🃏</div><h3 data-ur="کارڈ میچ" data-en="Card Match">کارڈ میچ</h3><p data-ur="ایک جیسے کارڈز کے جوڑے تلاش کریں۔" data-en="Find matching pairs of cards.">ایک جیسے کارڈز کے جوڑے تلاش کریں۔</p><button class="primary" onclick="start('cards')" data-ur="کھیلیں" data-en="Play">کھیلیں</button></div>
+<div class="card game"><div class="icon">🔢</div><h3 data-ur="نمبر پزل" data-en="Number Puzzle">نمبر پزل</h3><p data-ur="درست جواب حساب لگا کر دیں۔" data-en="Solve a quick number puzzle.">درست جواب حساب لگا کر دیں۔</p><button class="primary" onclick="start('number')" data-ur="کھیلیں" data-en="Play">کھیلیں</button></div>
+<div class="card game"><div class="icon">🧩</div><h3 data-ur="یادداشت" data-en="Memory">یادداشت</h3><p data-ur="نشان یاد رکھ کر درست منتخب کریں۔" data-en="Remember and choose the right symbol.">نشان یاد رکھ کر درست منتخب کریں۔</p><button class="primary" onclick="start('memory')" data-ur="کھیلیں" data-en="Play">کھیلیں</button></div>
+</div>
+<section id="play" class="card"><div class="row"><h2 id="title" style="margin:0"></h2><button class="secondary" onclick="closeGame()" data-ur="بند کریں" data-en="Close">بند کریں</button></div><div id="content" style="margin-top:15px"></div><div id="feedback" aria-live="polite"></div></section>
+<h2 data-ur="آپ کا اکاؤنٹ" data-en="Your account">آپ کا اکاؤنٹ</h2>
+<div class="lower"><div class="card"><h3 data-ur="ڈیمو پروفائل" data-en="Demo profile">ڈیمو پروفائل</h3><label data-ur="نام" data-en="Name">نام</label><input id="name" placeholder="آپ کا نام"><label data-ur="موبائل نمبر" data-en="Mobile number">موبائل نمبر</label><input id="phone" placeholder="+92 3XX XXXXXXX" inputmode="tel"><button class="primary" onclick="saveProfile()" data-ur="محفوظ کریں" data-en="Save">محفوظ کریں</button><p id="profileMsg" class="small">یہ صرف مقامی ڈیمو ہے؛ SMS یا OTP منسلک نہیں۔</p></div>
+<div class="card"><h3 data-ur="اہم معلومات" data-en="Important information">اہم معلومات</h3><p data-ur="یہ مہارت پر مبنی مفت ڈیمو ہے۔ اس میں ڈپازٹ، شرط، جوا، نقد انعام یا رقم نکلوانے کا نظام نہیں۔ پوائنٹس کی کوئی نقد قیمت نہیں۔" data-en="This is a free skill-game demo. There are no deposits, bets, gambling, cash prizes or withdrawals. Points have no cash value.">یہ مہارت پر مبنی مفت ڈیمو ہے۔ اس میں ڈپازٹ، شرط، جوا، نقد انعام یا رقم نکلوانے کا نظام نہیں۔ پوائنٹس کی کوئی نقد قیمت نہیں۔</p><p class="small" data-ur="اصل آن لائن اکاؤنٹس، OTP، عالمی رینکنگ اور اشتہارات کے لیے محفوظ سرور، رازداری کی پالیسی اور متعلقہ پلیٹ فارم کی منظوری درکار ہوگی۔" data-en="Real online accounts, OTP, global rankings and ads require secure hosting, a privacy policy and relevant platform approvals.">اصل آن لائن اکاؤنٹس، OTP، عالمی رینکنگ اور اشتہارات کے لیے محفوظ سرور، رازداری کی پالیسی اور متعلقہ پلیٹ فارم کی منظوری درکار ہوگی۔</p></div></div>
+</main><footer>Earn &amp; Play · Free skill-game prototype</footer>
+<script>
+let score=+(localStorage.ep_score||0),lang='ur',firstCard=null,matched=0,memSymbol='';
+const $=x=>document.getElementById(x);
+function refresh(){ $('score').textContent=score.toLocaleString();localStorage.ep_score=score;}
+refresh();
+function setLang(){document.documentElement.lang=lang;document.documentElement.dir=lang==='ur'?'rtl':'ltr';document.querySelectorAll('[data-ur]').forEach(e=>e.textContent=e.dataset[lang]);$('langBtn').textContent=lang==='ur'?'English':'اردو';}
+$('langBtn').onclick=()=>{lang=lang==='ur'?'en':'ur';setLang();};
+function start(type){$('play').style.display='block';$('feedback').textContent='';let names={quiz:['سوال جواب','Quiz'],cards:['کارڈ میچ','Card Match'],number:['نمبر پزل','Number Puzzle'],memory:['یادداشت','Memory']};$('title').textContent=names[type][lang==='ur'?0:1];let c='';
+if(type==='quiz')c=`<p>${lang==='ur'?'پاکستان کا دارالحکومت کون سا ہے؟':'What is the capital of Pakistan?'}</p><div class="choices">${['کراچی','اسلام آباد','لاہور','کوئٹہ'].map((v,i)=>`<button onclick="answer(${i===1})">${lang==='ur'?v:['Karachi','Islamabad','Lahore','Quetta'][i]}</button>`).join('')}</div>`;
+if(type==='number'){let a=Math.floor(Math.random()*8)+2,b=Math.floor(Math.random()*8)+1;c=`<p>${lang==='ur'?`${a} + ${b} کا جواب کیا ہے؟`:`What is ${a} + ${b}?`}</p><div class="choices">${[a+b,a+b+1,a+b-1,a+b+2].sort(()=>Math.random()-.5).map(v=>`<button onclick="answer(${v===a+b})">${v}</button>`).join('')}</div>`;}
+if(type==='memory'){let arr=['⭐','🍀','🌙','❤️'];memSymbol=arr[Math.floor(Math.random()*arr.length)];c=`<p>${lang==='ur'?'یہ نشان یاد رکھیں:':'Remember this symbol:'} <b style="font-size:30px">${memSymbol}</b></p><button class="secondary" onclick="memoryOptions()">${lang==='ur'?'آگے بڑھیں':'Continue'}</button>`;}
+if(type==='cards'){firstCard=null;matched=0;let vals=['🍎','🚀','🌼','🐱','🍎','🚀','🌼','🐱'].sort(()=>Math.random()-.5);c='<p>'+ (lang==='ur'?'ایک جیسے دو کارڈ منتخب کریں۔':'Select two matching cards.')+'</p><div class="choices">'+vals.map((v,i)=>`<button id="c${i}" onclick="flip(${i},'${v}')">❔</button>`).join('')+'</div>';}
+$('content').innerHTML=c;$('play').scrollIntoView({behavior:'smooth',block:'center'});}
+function answer(ok){if(ok){score+=10;refresh();$('feedback').textContent=lang==='ur'?'درست جواب! 10 پوائنٹس ملے۔':'Correct! +10 points.';}else $('feedback').textContent=lang==='ur'?'اچھی کوشش، دوبارہ کھیلیں۔':'Good try. Have another go.';}
+function memoryOptions(){let arr=['⭐','🍀','🌙','❤️'].sort(()=>Math.random()-.5);$('content').innerHTML='<p>'+(lang==='ur'?'پہلے کون سا نشان تھا؟':'Which symbol appeared first?')+'</p><div class="choices">'+arr.map(v=>`<button onclick="answer('${v}'===memSymbol)">${v}</button>`).join('')+'</div>';}
+function flip(i,v){let b=$('c'+i);if(!b||b.disabled)return;b.textContent=v;b.disabled=true;if(!firstCard){firstCard={i,v};return;}if(firstCard.v===v){matched++;score+=10;refresh();$('feedback').textContent=lang==='ur'?'جوڑا مل گیا! +10 پوائنٹس':'Pair found! +10 points';}else{let old=firstCard.i;setTimeout(()=>{if($('c'+old)){$('c'+old).textContent='❔';$('c'+old).disabled=false;}if($('c'+i)){$('c'+i).textContent='❔';$('c'+i).disabled=false;}},650);}firstCard=null;if(matched===4)$('feedback').textContent=lang==='ur'?'مبارک ہو! تمام جوڑے مل گئے۔':'Great! You found every pair.';}
+function closeGame(){$('play').style.display='none';}
+function saveProfile(){let n=$('name').value.trim(),p=$('phone').value.trim();if(!n||!p){$('profileMsg').textContent=lang==='ur'?'نام اور موبائل نمبر درج کریں۔':'Enter your name and mobile number.';return;}localStorage.ep_name=n;$('profileMsg').textContent=lang==='ur'?'ڈیمو پروفائل اسی ڈیوائس پر محفوظ ہوگیا؛ OTP نہیں ہے۔':'Demo profile saved on this device; no OTP is connected.';}
+if(localStorage.ep_name)$('name').value=localStorage.ep_name;
+</script></body></html>
