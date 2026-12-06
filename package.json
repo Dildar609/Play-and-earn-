@@ -1,0 +1,9 @@
+{
+  "name": "earn-play-safe-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Earn & Play skill-game demo backend (non-cash points only)",
+  "scripts": {"start": "node server.js"},
+  "engines": {"node": ">=20"},
+  "dependencies": {"better-sqlite3": "^11.8.1"}
+}
